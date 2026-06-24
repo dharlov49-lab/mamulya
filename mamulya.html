@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Маме ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px 30px 50px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .emoji-big {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #5a3e2b;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #7a5f4a;
+            margin-bottom: 25px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .message-box {
+            background: #f9f4ef;
+            border-radius: 24px;
+            padding: 25px 20px;
+            margin: 20px 0 30px;
+            border-left: 4px solid #d4a373;
+            text-align: left;
+        }
+
+        .message-box p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #3d2c1e;
+            margin-bottom: 10px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .heart-row {
+            font-size: 28px;
+            letter-spacing: 8px;
+            margin: 10px 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4a373;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212, 163, 115, 0.4);
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 15px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e8ddd2;
+            color: #5a3e2b;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            margin-top: 12px;
+            font-size: 16px;
+            padding: 12px 30px;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #a58b78;
+            letter-spacing: 0.3px;
+        }
+
+        .flowers {
+            font-size: 32px;
+            letter-spacing: 6px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px 40px;
+                border-radius: 30px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .emoji-big {
+                font-size: 56px;
+            }
+            .message-box p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="emoji-big">🌹</span>
+
+    <h1>Мамочка, ты — супер!</h1>
+    <p class="subtitle">Просто хочу сказать тебе спасибо</p>
+
+    <div class="heart-row">❤️ ❤️ ❤️</div>
+
+    <div class="message-box">
+        <p>✨ За то, что ты всегда рядом.</p>
+        <p>🌞 За твою улыбку, которая согревает.</p>
+        <p>💪 За твою силу и доброту.</p>
+        <p>❤️ За твое терпение и любовь.</p>
+        <p style="margin-top: 12px; font-weight: 500; color: #b5835a;">Ты — лучшая мама на свете! ❤️</p>
+    </div>
+
+    <button class="btn" id="surpriseBtn">Нажми меня!</button>
+    <button class="btn btn-secondary" id="hugBtn">Обнимашки 🤗</button>
+
+    <div class="flowers" style="margin-top: 25px;">🌸 🌺 🌻 🌷</div>
+
+    <p class="footer-note">С любовью! Твой сын Илья! 💖</p>
+</div>
+
+<script>
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const hugBtn = document.getElementById('hugBtn');
+    const emoji = document.querySelector('.emoji-big');
+
+    const surprises = [
+        '❤️ Ты самое дорогое, что у меня есть!',
+        '🌟 Ты — моя звёздочка!',
+        '🌈 Спасибо, что делаешь мир ярче!',
+        '💐 Ты как цветок — красивая и нежная!',
+        '☀️ Ты — мой солнечный свет!',
+        '🏆 Лучшая мама года — каждый год!',
+        '🎈 Ты — моя супергероиня!'
+    ];
+
+    let surpriseIndex = 0;
+
+    surpriseBtn.addEventListener('click', function() {
+        const msg = surprises[surpriseIndex % surprises.length];
+        const box = document.querySelector('.message-box');
+        box.innerHTML = `<p style="font-size: 20px; text-align: center; padding: 10px 0;">${msg}</p>`;
+        surpriseIndex++;
+
+        this.textContent = 'Ещё! 🎉';
+        this.style.background = '#b5835a';
+
+        const emojis = ['🌸', '🌺', '🌻', '🌷', '🌹', '💐', '🌼'];
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    });
+
+    hugBtn.addEventListener('click', function() {
+        const box = document.querySelector('.message-box');
+        box.innerHTML = `
+            <p style="font-size: 28px; text-align: center; padding: 10px 0;">🤗</p>
+            <p style="text-align: center; font-size: 18px; font-weight: 500; color: #b5835a;">Крепко-крепко обнимаю!</p>
+            <p style="text-align: center; font-size: 16px; color: #7a5f4a;">Ты — мой самый родной человек 💕</p>
+        `;
+        emoji.textContent = '🤗';
+        this.textContent = 'Обнял 🤗';
+        this.style.opacity = '0.7';
+        this.style.pointerEvents = 'none';
+
+        setTimeout(() => {
+            this.textContent = 'Обнимашки 🤗';
+            this.style.opacity = '1';
+            this.style.pointerEvents = 'auto';
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>
